@@ -122,7 +122,7 @@ export function AdminShipmentDetailPage() {
   const markOptions = s.quote.options.filter((o) => !o.manual || handRun || s.status === "quote_sent");
   const markOption = markOptions.find((o) => o.rateId === markPaid.rateId) ?? (markOptions.length === 1 ? markOptions[0] : undefined);
   const markAmount = markTarget === "pickup_fee" ? pickupFee?.amount ?? 0 : (s.prepay?.additionalDue ?? 0) > 0 ? s.prepay?.additionalDue ?? 0 : markOption?.total ?? 0;
-  const canMarkPaid = Boolean(user?.superAdmin) && (shippingUnpaid || pickupUnpaid) && s.status !== "cancelled";
+  const canMarkPaid = user?.role === "admin" && (shippingUnpaid || pickupUnpaid) && s.status !== "cancelled";
 
   return (
     <div className="space-y-6">

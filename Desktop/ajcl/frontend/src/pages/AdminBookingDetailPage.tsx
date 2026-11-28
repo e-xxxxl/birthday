@@ -10,6 +10,7 @@ import { useToast } from "@/components/ui/Toast";
 import { RouteSummary } from "@/components/booking/RouteSummary";
 import { PriceBreakdown } from "@/components/booking/PriceBreakdown";
 import { AdminStatusPanel } from "@/components/admin/AdminStatusPanel";
+import { AdminManualStepsPanel } from "@/components/admin/AdminManualStepsPanel";
 import { AdminRiderPanel } from "@/components/admin/AdminRiderPanel";
 import { AdminHandoverPanel } from "@/components/admin/AdminHandoverPanel";
 import { AdminAmountPanel } from "@/components/admin/AdminAmountPanel";
@@ -234,6 +235,8 @@ export function AdminBookingDetailPage() {
         </div>
 
         <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+          <AdminManualStepsPanel key={`manual:${booking.status}:${booking.payment.status}:${booking.updatedAt}`} booking={booking} onChanged={reload} />
+
           <AdminStatusPanel
             key={`${booking.status}:${booking.updatedAt}`}
             booking={booking}
